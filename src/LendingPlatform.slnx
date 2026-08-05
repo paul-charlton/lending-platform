@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/tests/">
+    <Project Path="../tests/LendingPlatform.Tests/LendingPlatform.Tests.csproj" />
+  </Folder>
+  <Project Path="LendingPlatform.Brain/LendingPlatform.Brain.csproj" />
+  <Project Path="LendingPlatform.ConsoleApp/LendingPlatform.ConsoleApp.csproj" />
+  <Project Path="LendingPlatform.Domain/LendingPlatform.Domain.csproj" />
+  <Project Path="LendingPlatform.Infrastructure/LendingPlatform.Infrastructure.csproj" />
+</Solution>

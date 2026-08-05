@@ -1,0 +1,67 @@
+@startuml Lending Platform Domain - Paul Charlton
+
+class Applicant{
+
+}
+
+class Application{
+    + LoanAmount: Decimal
+    + AssetValue: Decimal
+    + CreditScore: Integer
+    + /LoanToValue: Decimal
+}
+
+class LoanDecision{
+    + IsApproved: Boolean
+    + Reason: String
+}
+
+interface ILoanRule {
+    + EvaluateLoan(request: Application): LoanDecision
+}
+
+class GeneralLimitRule {
+}
+
+class MillionPlusRule{
+
+}
+
+class SubMillionRule{
+
+}
+
+interface ILoanManager {
+    + RequestLoan(request: Application): LoanDecision
+    + GenerateReport(): String
+}
+
+class LoanManager{
+}
+
+interface ILoanReporter{
+    + GenerateReport(): String
+}
+
+class LoanReporter{
+}
+
+Applicant "1" *-- "0..*" Application
+
+Application "1" *-- "0..1" LoanDecision
+
+ILoanRule <|.. GeneralLimitRule
+ILoanRule <|.. MillionPlusRule
+ILoanRule <|.. SubMillionRule
+
+ILoanManager <|.. LoanManager
+
+LoanManager "1" o-- "0..*" Application
+LoanManager "1" *-- "1..*" ILoanRule
+
+ILoanReporter <|.. LoanReporter
+
+LoanManager --> ILoanReporter
+
+
+@enduml
