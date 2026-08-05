@@ -86,9 +86,8 @@ and/or data.
 
 - Persist applications (EF Core / a repository behind an interface in
   Domain) rather than holding them in memory for the process lifetime.
-- Externalise the rule thresholds (£100k/£1.5m, LTV bands, credit score
-  bars) into configuration rather than constants, so policy changes don't
-  need a redeploy.
+- Externalise the rule details into configuration or data rather than constants, 
+  so policy changes don't need a redeploy.
 - Add structured logging and a proper error-handling/retry strategy around
   user input rather than console `Console.Write`/`Console.ReadLine`.
 - Use a DI container (`Microsoft.Extensions.DependencyInjection`) once the
@@ -101,7 +100,8 @@ and/or data.
   currently relies on the running culture rather than being pinned to
   `en-GB`).
 - Real applicant identity and authentication.
-- Potential to be configured as an event sourced system
+- Potential to be configured as an event sourced system, for replaybility,
+  testing etc.
 
 ## AI log
 
