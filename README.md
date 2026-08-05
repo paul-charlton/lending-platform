@@ -19,12 +19,12 @@ dependency (Clean Architecture / dependency rule - outer layers depend on
 inner ones, never the reverse):
 
 ``` .
-LendingPlatform.Domain          <- entities & interfaces, no dependencies
+LendingPlatform.Domain          <- entities & interfaces
     ^
 LendingPlatform.Brain     <- use cases (LoanManager) and business rules
 LendingPlatform.Infrastructure  <- LoanReporter (presentation-only concern)
     ^
-LendingPlatform.ConsoleApp      <- composition root, console I/O
+LendingPlatform.ConsoleApp      <- console I/O
 ```
 
 - **Domain**: `Applicant`, `Application`, `LoanDecision` entities and the
